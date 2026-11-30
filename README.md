@@ -1,21 +1,40 @@
-# Más Uno + — publicación con GitHub Pages
+# MÁS UNO +
 
-Esta carpeta contiene el sitio estático. La portada es `index.html`; todas las páginas y los archivos compartidos están al mismo nivel. Los enlaces son relativos para que funcionen tanto en la vista previa como en una dirección del tipo `https://USUARIO.github.io/NOMBRE-DEL-REPOSITORIO/`.
+**Arquitectura / Ideas / Procesos** — Máximo BELIS · Arquitectura / FAUD
 
-## Publicarlo desde el navegador
+MÁS UNO + es un espacio para pensar, construir y compartir arquitectura. Proyectos, conocimiento, herramientas e investigación conviven en un mismo universo: una estructura común con cuatro espacios para crecer. Una arquitectura modular, donde cada área suma a las demás.
 
-1. Iniciá sesión en GitHub y creá un repositorio nuevo, por ejemplo `mas-uno-web`.
-2. Para una cuenta con GitHub Free, elegí visibilidad **Public**. GitHub Pages publica el sitio en internet; no subas información privada.
-3. Abrí el repositorio y elegí **Add file → Upload files**.
-4. Descomprimí `mas-uno-github-pages.zip` en tu computadora. Abrí la carpeta extraída y arrastrá **todos los archivos que contiene** al repositorio. `index.html` debe quedar directamente en la raíz, al mismo nivel que `mas-uno-site.css`, `mas-uno-home.js` y las demás páginas; no subas la carpeta contenedora como una subcarpeta.
-5. Confirmá la carga con **Commit changes** en la rama `main`.
-6. En el repositorio, abrí **Settings → Pages**. En **Build and deployment**, elegí **Deploy from a branch**; seleccioná `main` y la carpeta `/(root)`, y guardá.
-7. Cuando GitHub termine la publicación, la dirección aparecerá en **Settings → Pages**. Abrila y recorré la navegación para comprobar las páginas.
+## Áreas
 
-## Actualizar el sitio
+**A — Inicio.** La puerta de entrada. Presenta el estudio y organiza el recorrido por las cuatro áreas.
 
-Subí los archivos modificados a la misma raíz y confirmá los cambios en `main`. GitHub Pages volverá a publicar el sitio.
+**B — + Estudio.** Arquitectura, proyectos y exploraciones. Un espacio para desarrollar proyectos, compartir procesos y explorar ideas. Reúne la presentación de Máximo BELIS, estudiante de arquitectura en la FAUD. Los primeros proyectos se publicarán próximamente, junto con los datos de contacto y una agenda para coordinar encuentros.
 
-## Nota de publicación
+**C — + Biblioteca.** Libros, guías y materiales de consulta, organizados por temas y con sus fuentes a la vista. Cada colección tiene su propio índice; cada capítulo, su página, con referencias, estado de revisión y gráficos desarrollados para MÁS UNO. Los aportes externos pasan por revisión antes de publicarse.
 
-El sitio se publica como páginas estáticas: no necesita compilación ni servidor propio. El archivo `.nojekyll` deja explícito que no se requiere el procesamiento de Jekyll. Las páginas de calculadoras que están marcadas como “en preparación” o “en revisión” continúan siendo fichas informativas, no calculadoras habilitadas.
+La primera colección, *Cálculos estructurales*, busca comprender los sistemas, seguir los métodos y revisar cómo se construye cada cálculo:
+
+1. **Acciones sísmicas** — sismología y riesgo, respuesta dinámica, método estático y otros métodos de análisis.
+2. **Configuración estructural** — diafragmas y camino de cargas, regularidad, torsión e irregularidades locales.
+3. **Mampostería sismorresistente** — configuración de muros, demanda sísmica, resistencia, conexiones y fundaciones.
+4. **Edificios en altura** — familias de sistemas, viento y respuesta lateral, transferencias y control del análisis.
+
+**D — + Herramientas.** Recursos interactivos para explorar procedimientos y revisar cada paso de cálculo. Cada resultado, con su método. Hoy reúne tres fichas:
+
+- **Peso sísmico por nivel** — desglose de las acciones y del peso adoptado en cada piso.
+- **Corte basal** — flujo propuesto para calcular y distribuir fuerzas estáticas equivalentes en altura.
+- **Muros de mampostería** — resistencia a corte y condiciones de aplicación del método simplificado.
+
+**E — + Laboratorio.** Investigación, pruebas y prototipos. Exploraciones abiertas, con fichas propias que documentan objetivos, estado y avances. Las primeras líneas de investigación se sumarán cuando tengan documentación para compartir.
+
+## Estado actual
+
+El sitio está en desarrollo y crece por etapas.
+
+- Los capítulos de *Cálculos estructurales* están en edición, con revisión normativa y técnica pendiente antes de publicar fórmulas de diseño.
+- Las herramientas son, por ahora, fichas informativas: la de peso sísmico está en preparación y las de corte basal y muros de mampostería, en revisión. Ninguna funciona todavía como calculadora ni entrega resultados de diseño; se habilitarán cuando sus hipótesis, unidades, referencias normativas y casos de validación estén revisados.
+- Estudio y Laboratorio presentan su estructura y se irán completando con los primeros proyectos e investigaciones.
+
+## Cierre
+
+MÁS UNO + se construye como se construye un proyecto: con método, con revisión y sumando una pieza a la vez.
