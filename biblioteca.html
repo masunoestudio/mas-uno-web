@@ -33,6 +33,15 @@
     .library-level ul{list-style:none;padding:0 14px 8px;margin:0}.library-level li+li{border-top:1px solid var(--line)}.library-subject{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 4px;font-size:13px;line-height:1.35;color:#555}.library-subject>span:first-child{min-width:0;overflow-wrap:anywhere}.library-state{font-size:10px;color:var(--muted);white-space:nowrap}.library-subject.is-available{font-weight:600;color:#111}.library-subject.is-available .library-state{color:#204d39;font-weight:500}.library-subject.is-available:hover{background:#f1f1f1}.library-complementary{margin-top:28px;scroll-margin-top:135px}.library-extra-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     @media(max-width:1000px){.library-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){.library-level-grid,.library-extra-grid{grid-template-columns:1fr}.library-level-nav a{flex:1 1 27%;padding:9px 5px}.library-level-head{padding:12px 14px}.library-level ul{padding:0 12px 6px}.library-subject{font-size:13px}}
+  
+    .library-collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+    .library-collections button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;background:var(--paper);color:var(--ink);border:0;border-bottom:3px solid transparent;text-align:left;padding:14px clamp(14px,2.1vw,28px);font:inherit;cursor:pointer}
+    .library-collections button strong{font-size:clamp(16px,2vw,23px);font-weight:500;letter-spacing:-.03em}.library-collections button>span:last-child{font-size:12px;color:var(--muted)}
+    .library-tab-code{font-size:10px;letter-spacing:.08em;color:var(--muted)}.library-collections button[aria-selected="true"]{background:#f1f1f1;border-bottom-color:var(--ink)}.library-collections button:hover{background:#f7f7f7}.library-collections button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+    .library-home [role="tabpanel"][hidden]{display:none!important}.library-home [role="tabpanel"]:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+    .library-design-intro{font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:20px}.library-design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+    .library-design-card{display:flex;flex-direction:column;background:var(--paper);padding:20px;min-height:155px}.library-design-card h3{margin:14px 0 8px;font-size:clamp(19px,2vw,26px);font-weight:400;letter-spacing:-.04em}.library-design-card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px}.library-design-state{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+    @media(max-width:1000px){.library-design-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.library-design-grid{grid-template-columns:1fr}.library-collections button{padding:12px 10px}.library-collections button strong{font-size:15px}.library-tab-code{font-size:9px}}
   </style>
 </head>
 <body>
@@ -50,9 +59,14 @@
     <div class="page-heading" style="--page-tone:var(--tab-library)">
       <div class="page-meta"><span>MÁS UNO / ÁREA</span><span>02 — BIBLIOTECA</span></div>
       <h1>Biblioteca</h1>
-      <p class="page-subtitle">Carrera de Arquitectura · FAUD — UNC. Libros, apuntes y recursos organizados según el Plan 1986.</p>
+      <p class="page-subtitle">Libros, apuntes y recursos de arquitectura y diseño.</p>
+    </div>
+    <div class="library-collections" role="tablist" aria-label="Tipo de biblioteca">
+      <button type="button" id="tab-academica" role="tab" aria-selected="true" aria-controls="panel-academica"><span class="library-tab-code">01 / ACADÉMICA</span><strong>Arquitectura · FAUD UNC</strong><span>Plan de estudios <span aria-hidden="true">↗</span></span></button>
+      <button type="button" id="tab-diseno" role="tab" aria-selected="false" aria-controls="panel-diseno" tabindex="-1"><span class="library-tab-code">02 / INDEPENDIENTE</span><strong>Biblioteca de diseño</strong><span>Recursos externos <span aria-hidden="true">↗</span></span></button>
     </div>
     <div class="page-body" style="--page-tone:var(--tab-library)"><div class="page-content">
+      <div id="panel-academica" role="tabpanel" aria-labelledby="tab-academica" tabindex="0">
       <div class="library-catalog-heading"><h2>Materias por nivel</h2><span class="library-catalog-count">PLAN 1986 / 35 ASIGNATURAS · 02 COLECCIONES</span></div>
       <nav class="library-level-nav" aria-label="Acceso rápido por nivel"><a href="#nivel-i">Nivel I</a><a href="#nivel-ii">Nivel II</a><a href="#nivel-iii">Nivel III</a><a href="#nivel-iv">Nivel IV</a><a href="#nivel-v">Nivel V</a><a href="#nivel-vi">Nivel VI</a><a href="#complementarios">Ingreso y módulos</a></nav>
       <p class="library-legend"><span><i></i> Colección disponible</span><span>— Material pendiente de incorporar</span></p>
@@ -64,10 +78,40 @@
 <section class="library-level" id="nivel-vi" aria-labelledby="nivel-vi-title"><div class="library-level-head"><p>Ciclo superior</p><h3 id="nivel-vi-title">Nivel VI</h3><span>01 MATERIAS</span></div><ul><li><div class="library-subject"><span>Arquitectura VI — Tesis de Grado</span><span class="library-state">—</span></div></li></ul></section></div>
       <div id="complementarios" class="library-complementary"><div class="library-catalog-heading"><h2>Ingreso y módulos UNC</h2></div><div class="library-level-grid library-extra-grid"><section class="library-level" id="ingreso" aria-labelledby="ingreso-title"><div class="library-level-head"><p>Curso de Nivelación</p><h3 id="ingreso-title">Ingreso</h3><span>02 MATERIAS</span></div><ul><li><div class="library-subject"><span>Estrategias del Aprendizaje</span><span class="library-state">—</span></div></li><li><div class="library-subject"><span>Introducción a la Problemática del Diseño y su Expresión</span><span class="library-state">—</span></div></li></ul></section><section class="library-level" id="modulos-unc" aria-labelledby="modulos-unc-title"><div class="library-level-head"><p>Idiomas</p><h3 id="modulos-unc-title">Módulos UNC</h3><span>02 MATERIAS</span></div><ul><li><div class="library-subject"><span>Inglés</span><span class="library-state">—</span></div></li><li><div class="library-subject"><span>Portugués</span><span class="library-state">—</span></div></li></ul></section></div></div>
       <p class="library-note">Fuente de la organización: FAUD — UNC, Carrera de Arquitectura, Plan 1986, Texto Ordenado, apartados VI y VIII. La disponibilidad indica que existe una colección en Más Uno, no que cubra todo el programa de la asignatura. Las materias sin contenido todavía se incorporan al índice como referencia.</p>
+      </div>
+      <div id="panel-diseno" role="tabpanel" aria-labelledby="tab-diseno" tabindex="0" hidden>
+        <div class="library-catalog-heading"><h2>Biblioteca de diseño</h2><span class="library-catalog-count">08 CATEGORÍAS / ÍNDICE EDITORIAL</span></div>
+        <p class="library-design-intro">Recursos de consulta independientes del programa universitario, organizados por áreas de interés.</p>
+        <div class="library-design-grid"><article class="library-design-card"><span class="library-tab-code">D / 01</span><h3>Arquitectura y teoría</h3><p>Libros, ensayos, obras de referencia y pensamiento arquitectónico.</p><span class="library-design-state">Material pendiente de incorporar</span></article><article class="library-design-card"><span class="library-tab-code">D / 02</span><h3>Diseño gráfico y editorial</h3><p>Identidad visual, tipografía, composición y sistemas gráficos.</p><span class="library-design-state">Material pendiente de incorporar</span></article><article class="library-design-card"><span class="library-tab-code">D / 03</span><h3>Diseño industrial y de objetos</h3><p>Materiales, objetos, mobiliario y procesos de fabricación.</p><span class="library-design-state">Material pendiente de incorporar</span></article><article class="library-design-card"><span class="library-tab-code">D / 04</span><h3>Representación y visualización</h3><p>Dibujo, diagramación, modelado, renders y comunicación de proyectos.</p><span class="library-design-state">Material pendiente de incorporar</span></article><article class="library-design-card"><span class="library-tab-code">D / 05</span><h3>Fotografía y audiovisual</h3><p>Composición, iluminación, edición y registro de arquitectura.</p><span class="library-design-state">Material pendiente de incorporar</span></article><article class="library-design-card"><span class="library-tab-code">D / 06</span><h3>Tecnología y fabricación digital</h3><p>Herramientas digitales, impresión 3D y prototipado.</p><span class="library-design-state">Material pendiente de incorporar</span></article><article class="library-design-card"><span class="library-tab-code">D / 07</span><h3>Ciudad y paisaje</h3><p>Urbanismo, espacio público, vegetación y diseño del paisaje.</p><span class="library-design-state">Material pendiente de incorporar</span></article><article class="library-design-card"><span class="library-tab-code">D / 08</span><h3>Referencias y cultura visual</h3><p>Publicaciones, archivos, catálogos y referencias de diseño.</p><span class="library-design-state">Material pendiente de incorporar</span></article></div>
+        <p class="library-note">Los recursos se incorporarán con su autoría, fuente y condiciones de acceso. Por ahora se presenta el índice temático; aún no hay materiales publicados en esta colección.</p>
+      </div>
       <div class="folder-end"><span>C / MÁS UNO</span><a href="herramientas.html">Ir a + Herramientas ↗</a></div>
     </div></div>
   </main>
   <footer><a class="wordmark" href="index.html">MÁS UNO +</a><span>+ Biblioteca</span><a href="index.html">Volver al inicio ↑</a></footer>
+<script>
+  (function(){
+    const tabs=Array.from(document.querySelectorAll(".library-collections [role=tab]"));
+    const panels=tabs.map(t=>document.getElementById(t.getAttribute("aria-controls")));
+    function select(i,focus){
+      tabs.forEach((tab,j)=>{tab.setAttribute("aria-selected",String(i===j));tab.tabIndex=i===j?0:-1;panels[j].hidden=i!==j});
+      if(focus)tabs[i].focus();
+    }
+    tabs.forEach((tab,i)=>{
+      tab.addEventListener("click",()=>select(i,false));
+      tab.addEventListener("keydown",event=>{
+        let next;
+        if(event.key==="ArrowRight")next=(i+1)%tabs.length;
+        else if(event.key==="ArrowLeft")next=(i+tabs.length-1)%tabs.length;
+        else if(event.key==="Home")next=0;
+        else if(event.key==="End")next=tabs.length-1;
+        else return;
+        event.preventDefault();select(next,true);
+      });
+    });
+    select(0,false);
+  })();
+  </script>
 </body>
 </html>
 
