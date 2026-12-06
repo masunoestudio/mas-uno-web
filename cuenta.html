@@ -1,13 +1,27 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mi cuenta — MÁS UNO</title><link rel="stylesheet" href="mas-uno-site.css">
-<style>.account-shell{max-width:680px;margin:40px auto;padding:0 20px}.account-panel{border:1px solid var(--line);padding:clamp(24px,5vw,48px)}.account-panel h1{font-size:clamp(40px,7vw,72px);margin-bottom:20px}.account-panel p{line-height:1.55}.account-panel button{display:block;width:100%;font:inherit;padding:15px;margin-top:12px;background:#fff;color:#111;border:1px solid #111;cursor:pointer}.account-panel button:disabled{opacity:.5;cursor:default}.account-panel button[hidden]{display:none}.account-panel a{text-decoration:underline;text-underline-offset:3px}.account-panel #account-status{font-size:14px;color:#555;overflow-wrap:anywhere}.account-panel #account-profile{overflow-wrap:anywhere}.account-note{font-size:12px;color:#666;margin-top:24px}</style></head>
-<body><header class="site-header"><div class="header-inner">
-    <div class="header-topline"><a class="wordmark" href="index.html" aria-label="MÁS UNO, inicio">MÁS UNO +</a><span class="index-caption">ARQUITECTURA / IDEAS / PROCESOS</span></div>
-    <nav class="navigation" aria-label="Navegación principal">
-      <a href="index.html" style="--tab-color:var(--tab-home)"><span class="tab-code">A</span><span>Inicio</span><span class="tab-arrow">↗</span></a>
-      <a href="estudio.html" style="--tab-color:var(--tab-studio)"><span class="tab-code">B</span><span>+ Estudio</span><span class="tab-arrow">↗</span></a>
-      <a href="biblioteca.html" style="--tab-color:var(--tab-library)"><span class="tab-code">C</span><span>+ Biblioteca</span><span class="tab-arrow">↗</span></a>
-      <a href="herramientas.html" style="--tab-color:var(--tab-tools)"><span class="tab-code">D</span><span>+ Herramientas</span><span class="tab-arrow">↗</span></a>
-      <a href="laboratorio.html" style="--tab-color:var(--tab-lab)"><span class="tab-code">E</span><span>+ Laboratorio</span><span class="tab-arrow">↗</span></a>
-    </nav>
-  </div></header><main class="account-shell"><section class="account-panel"><p class="section-kicker">MÁS UNO / CUENTA</p><h1>Tu espacio.</h1><p class="lead">Una cuenta para el universo de Más Uno. La biblioteca permanece abierta a todos.</p><p id="account-status" role="status" aria-live="polite">Comprobando disponibilidad del acceso…</p><div id="account-profile" hidden><p id="account-name"></p><p id="account-email"></p></div><button id="account-login" type="button" disabled>Continuar con Google</button><button id="account-logout" type="button" hidden disabled>Cerrar sesión</button><p class="account-note">Google gestiona la autenticación. Más Uno no solicita tu contraseña ni permisos para leer correos o archivos. Firebase recibe los datos básicos de tu cuenta para autenticarte. No se habilita una base de datos de favoritos en esta versión.</p><a href="biblioteca.html">Continuar a Biblioteca ↗</a><noscript><p>El inicio de sesión requiere JavaScript.</p></noscript></section></main><footer><a class="wordmark" href="index.html">MÁS UNO +</a><a href="biblioteca.html">+ Biblioteca</a></footer><script type="module" src="mas-uno-auth.js"></script></body></html>
+<style>
+body.account-page{background:#fff;margin:0}
+.account-shell{width:100%;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 20px;box-sizing:border-box}
+.account-stack{width:min(100%,420px)}
+.account-logo{display:block;width:fit-content;margin:0 auto 34px;font-size:clamp(29px,5vw,39px);font-weight:700;letter-spacing:-.06em;line-height:1;text-decoration:none;color:#111}
+.account-panel{border:1px solid var(--line,#ddd);padding:clamp(24px,5vw,38px);background:#fff}
+.account-panel h1{font-size:clamp(29px,5vw,38px);font-weight:400;line-height:1.08;letter-spacing:-.045em;margin:0 0 12px}
+.account-panel p{line-height:1.5;margin:0 0 16px}
+.account-panel .lead{font-size:14px;color:#666}
+.account-panel button{display:block;width:100%;font:inherit;font-size:14px;padding:14px;margin-top:12px;background:#fff;color:#111;border:1px solid #111;cursor:pointer}
+.account-panel button:hover:not(:disabled){background:#f5f5f5}
+.account-panel button:disabled{opacity:.5;cursor:default}
+.account-panel [hidden]{display:none!important}
+.account-panel #account-status{font-size:12px;color:#666;overflow-wrap:anywhere}
+.account-panel #account-profile{overflow-wrap:anywhere}
+.account-panel #account-profile p{font-size:14px;margin-bottom:8px}
+.account-panel a,.account-back a{text-decoration:none;color:#111}
+.account-back{margin-top:20px;text-align:center;font-size:12px;color:#666}
+.account-back a:hover{text-decoration:underline;text-underline-offset:3px}
+.account-panel .account-note{font-size:11px;color:#666;margin:20px 0 0;line-height:1.5}
+.account-note summary{cursor:pointer}
+.account-note p{margin:8px 0 0}
+.account-page a:focus-visible,.account-page button:focus-visible,.account-note summary:focus-visible{outline:2px solid #111;outline-offset:4px}
+</style></head>
+<body class="account-page"><main class="account-shell"><div class="account-stack"><a class="account-logo" href="index.html" aria-label="MÁS UNO, volver al inicio">MÁS UNO +</a><section class="account-panel"><h1>Tu espacio.</h1><p class="lead">Ingresá a tu cuenta de Más Uno.</p><p id="account-status" role="status" aria-live="polite">Comprobando disponibilidad del acceso…</p><div id="account-profile" hidden><p id="account-name"></p><p id="account-email"></p></div><button id="account-login" type="button" disabled>Continuar con Google</button><button id="account-logout" type="button" hidden disabled>Cerrar sesión</button><details class="account-note"><summary>Privacidad y acceso</summary><p>Google gestiona la autenticación. Más Uno no solicita tu contraseña ni permisos para leer correos o archivos. Firebase recibe los datos básicos de tu cuenta para autenticarte. No se habilita una base de datos de favoritos en esta versión.</p></details><noscript><p>El inicio de sesión requiere JavaScript.</p></noscript></section><div class="account-back"><a href="biblioteca.html">Continuar sin iniciar sesión ↗</a></div></div></main><script type="module" src="mas-uno-auth.js"></script></body></html>
