@@ -1,6 +1,6 @@
-# Acceso con Google — configuración pendiente
+# Acceso con Google — configuración y pruebas
 
-La rama implementa una página de cuenta con Firebase Auth, sin base de datos ni permisos Gmail/Drive. No fusionar hasta completar y probar la configuración.
+Página de cuenta con Firebase Auth, sin base de datos ni permisos Gmail/Drive. Configuración pública incorporada; el propietario confirma haber habilitado Google y la captura confirma el dominio autorizado. Pendiente prueba interactiva de inicio y cierre de sesión en el sitio publicado. La publicación inicial sirve para esa prueba.
 
 1. Crear proyecto en https://console.firebase.google.com/ (Analytics opcional, no necesario).
 2. Registrar una aplicación Web en Configuración del proyecto > General > Tus apps. Copiar solamente el objeto público firebaseConfig y reemplazar null en firebase-config.js. No copiar cuentas de servicio, contraseñas, secretos OAuth ni claves privadas.
