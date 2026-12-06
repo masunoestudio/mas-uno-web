@@ -3,6 +3,25 @@ import { firebaseConfig } from "./firebase-config.js";
 const el=id=>document.getElementById(id);
 const login=el("account-login"),logout=el("account-logout"),status=el("account-status"),profile=el("account-profile");
 const message=msg=>{status.textContent=msg};
+function report(error, fallback){
+  const code=typeof error?.code==="string" && /^auth\/[a-z0-9-]+$/.test(error.code)?error.code:"";
+  const explanations={
+    "auth/popup-blocked":"Abrí la página directamente en Chrome o permití la ventana emergente solo para este sitio.",
+    "auth/unauthorized-domain":"El dominio de esta página no está autorizado en Firebase.",
+    "auth/popup-closed-by-user":"Inicio de sesión cancelado. Podés volver a intentarlo.",
+    "auth/operation-not-allowed":"El proveedor Google no está habilitado correctamente en Firebase.",
+    "auth/network-request-failed":"No se pudo conectar con Google o Firebase. Probá desde el navegador normal.",
+    "auth/web-storage-unsupported":"Este navegador no permite el almacenamiento necesario para iniciar sesión. Abrí el sitio en un navegador normal.",
+    "auth/operation-not-supported-in-this-environment":"Este navegador no admite este tipo de acceso. Abrí el sitio en Chrome.",
+    "auth/invalid-api-key":"La configuración de la aplicación Firebase requiere revisión.",
+    "auth/app-not-authorized":"La configuración o restricciones de la clave web requieren revisión.",
+    "auth/internal-error":"Firebase devolvió un error interno. Revisaremos la configuración del proveedor y del navegador.",
+    "auth/account-exists-with-different-credential":"Ya existe una cuenta con otro método de acceso.",
+    "auth/user-disabled":"Esta cuenta está deshabilitada.",
+    "auth/too-many-requests":"Demasiados intentos. Volvé a probar más tarde."
+  };
+  message((explanations[code]||fallback)+(code?" ("+code+")":""));
+}
 async function setup(){
   if(!firebaseConfig || !["apiKey","authDomain","projectId","appId"].every(k=>typeof firebaseConfig[k]==="string"&&firebaseConfig[k].trim())){
     message("Acceso en preparación. La biblioteca sigue disponible sin cuenta.");
@@ -23,11 +42,11 @@ async function setup(){
       login.disabled=pending;logout.disabled=pending;
       message(user?"Sesión iniciada.":"Ingresá con tu cuenta de Google.");
     };
-    onAuthStateChanged(auth,update,()=>message("No se pudo comprobar la sesión."));
+    onAuthStateChanged(auth,update,error=>report(error,"No se pudo comprobar la sesión."));
     login.addEventListener("click",async()=>{
       if(pending)return;pending=true;login.disabled=true;
       try{await signInWithPopup(auth,provider);}
-      catch(error){message(error.code==="auth/popup-blocked"?"Permití la ventana emergente de Google e intentá nuevamente.":error.code==="auth/unauthorized-domain"?"El dominio todavía no está autorizado en Firebase.":error.code==="auth/popup-closed-by-user"?"Inicio de sesión cancelado.":"No se pudo iniciar sesión. Intentá nuevamente.")}
+      catch(error){report(error,"No se pudo iniciar sesión. Compartí el código de error mostrado, sin datos personales.")}
       finally{pending=false;login.disabled=false;logout.disabled=false;}
     });
     logout.addEventListener("click",async()=>{
@@ -35,6 +54,6 @@ async function setup(){
       try{await signOut(auth);}catch{message("No se pudo cerrar la sesión. Intentá nuevamente.")}
       finally{pending=false;logout.disabled=false;login.disabled=false;}
     });
-  }catch{message("El acceso no está disponible. Verificá la conexión o la configuración.")}
+  }catch(error){report(error,"El acceso no está disponible. Verificá la conexión o la configuración.")}
 }
 setup();
